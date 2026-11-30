@@ -1,0 +1,97 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <Logo />
+    <nav class="desktop" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li class:list={[{ 'has-menu': item.children }]}>
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+            {item.children && (
+              <div class="menu">
+                {item.children.map((c) => (
+                  <a href={c.href} class="menu-item" aria-current={path === c.href ? 'page' : undefined}>
+                    <strong>{c.label}</strong>
+                    <span>{c.desc}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="phone" href={site.phone.href}><Icon name="phone" size={18} /> {site.phone.display}</a>
+      <a class="btn" href="/contact/">Get a free review</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-burger>
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile-nav" hidden data-mobile>
+    <div class="wrap">
+      <ul>
+        {nav.flatMap((item) => (item.children ? item.children : [item])).map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn" href="/contact/">Get a free FBA review</a>
+      <a class="mphone" href={site.phone.href}><Icon name="phone" size={18} /> {site.phone.display}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease; }
+  .site-header.scrolled, .site-header.open { background: rgba(7, 17, 13, .82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line-dark); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+  nav.desktop ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+  nav.desktop li { position: relative; }
+  nav.desktop > ul > li > a { display: block; padding: 10px 14px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .95rem; color: rgba(255,255,255,.82); transition: color .2s, background .2s; }
+  nav.desktop > ul > li > a:hover, nav.desktop a[aria-current='page'] { color: #fff; background: rgba(255,255,255,.08); }
+  .menu { position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 6px; width: 320px; padding: 8px; border-radius: 16px; background: #0f1e17; border: 1px solid var(--line-dark); box-shadow: 0 24px 48px -16px rgba(0,0,0,.6); opacity: 0; visibility: hidden; transition: opacity .2s, translate .2s, visibility .2s; }
+  .menu::before { content: ''; position: absolute; inset: -12px 0 auto; height: 12px; }
+  .has-menu:hover .menu, .has-menu:focus-within .menu { opacity: 1; visibility: visible; translate: -50% 0; }
+  .menu-item { display: block; padding: 12px 14px; border-radius: 10px; text-decoration: none; }
+  .menu-item:hover, .menu-item[aria-current='page'] { background: rgba(61,220,132,.09); }
+  .menu-item strong { display: block; font-weight: 600; font-size: .95rem; }
+  .menu-item span { font-size: .85rem; color: var(--muted-dark); }
+  .actions { display: flex; align-items: center; gap: 16px; }
+  .phone { display: inline-flex; gap: 8px; align-items: center; text-decoration: none; font-weight: 500; font-size: .95rem; color: rgba(255,255,255,.85); }
+  .actions .btn { min-height: 44px; padding: 0 20px; font-size: .92rem; }
+  .burger { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; border-radius: 10px; }
+  .mobile { border-top: 1px solid var(--line-dark); padding: 16px 0 28px; }
+  .mobile ul { list-style: none; margin: 0 0 20px; padding: 0; }
+  .mobile li a { display: block; padding: 14px 0; text-decoration: none; font: 500 1.2rem var(--font-display); border-bottom: 1px solid var(--line-dark); }
+  .mobile .btn { width: 100%; }
+  .mphone { display: flex; justify-content: center; gap: 8px; align-items: center; margin-top: 16px; text-decoration: none; color: var(--muted-dark); }
+  @media (max-width: 1060px) { .phone { display: none; } }
+  @media (max-width: 880px) {
+    nav.desktop, .actions .btn { display: none; }
+    .burger { display: inline-flex; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mobile = document.querySelector<HTMLElement>('[data-mobile]')!;
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const setOpen = (open: boolean) => {
+    mobile.hidden = !open;
+    header.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setOpen(mobile.hidden));
+  mobile.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mobile.hidden) { setOpen(false); burger.focus(); } });
+</script>

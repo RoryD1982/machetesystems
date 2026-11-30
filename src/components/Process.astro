@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { process } from '../data/site';
+const icons = ['search', 'target', 'loop'] as const;
+---
+<section class="section dark process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How we work</span>
+      <h2>Tailored solutions built for your business</h2>
+      <p class="lead">Every account is different, so we start by listening. Then we build, launch and keep tuning in a cycle of continuous improvement.</p>
+    </div>
+    <ol class="steps">
+      {process.map((s, i) => (
+        <li class="step reveal" style={`transition-delay:${i * 110}ms`}>
+          <div class="num">0{i + 1}</div>
+          <div class="icon-badge"><Icon name={icons[i]} /></div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); counter-reset: s; }
+  .step { position: relative; padding: 36px 30px 30px; border-radius: var(--radius); background: linear-gradient(180deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line-dark); overflow: hidden; }
+  .num { position: absolute; right: 22px; top: 12px; font: 600 4.6rem/1 var(--font-display); color: rgba(255,255,255,.05); letter-spacing: -.04em; }
+  .step h3 { color: #fff; }
+  .step p { margin: 0; font-size: .98rem; }
+  .step::after { content: ''; position: absolute; left: 30px; right: 30px; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--green), transparent); opacity: .5; }
+</style>

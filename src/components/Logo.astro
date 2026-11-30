@@ -1,0 +1,18 @@
+---
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+---
+<a href="/" class:list={['logo', tone]} aria-label="machete.systems home">
+  <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="currentColor" opacity=".08" />
+    <path d="M14 46 L40 14 L50 18 L24 50 Z" fill="#3DDC84" />
+    <path d="M24 50 L18 54 L12 48 L14 46 Z" fill="#F5A524" />
+  </svg>
+  <span>machete<b>.systems</b></span>
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 1.18rem/1 var(--font-display); letter-spacing: -0.02em; }
+  .logo b { font-weight: 600; color: var(--green); }
+  .logo.dark { color: var(--text); }
+  .logo.dark b { color: var(--green-700); }
+</style>

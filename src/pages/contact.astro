@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+const mapQuery = encodeURIComponent(`${site.address.line1}, ${site.address.line2}`);
+---
+
+<Base title="Contact us" description="Talk to Melbourne-based Amazon marketing and FBA consultants. Call 1300 622 438, email hello@machete.systems or send us an enquiry for a free review.">
+  <section class="contact-hero dark">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Contact us</span>
+      <h1>Let’s talk about your Amazon plans</h1>
+      <p class="lead">Whether you’re launching, moving to FBA or ready to scale, start with a free, no-obligation review.</p>
+    </div>
+  </section>
+
+  <section class="section body">
+    <div class="wrap layout">
+      <aside class="details">
+        <a class="detail" href={site.phone.href}>
+          <span class="icon-badge"><Icon name="phone" /></span>
+          <span><small>Call</small><strong>{site.phone.display}</strong></span>
+        </a>
+        <a class="detail" href={`mailto:${site.email}`}>
+          <span class="icon-badge"><Icon name="mail" /></span>
+          <span><small>Email</small><strong>{site.email}</strong></span>
+        </a>
+        <a class="detail" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">
+          <span class="icon-badge"><Icon name="pin" /></span>
+          <span><small>Visit</small><strong>{site.address.line1}, {site.address.line2}</strong></span>
+        </a>
+        <div class="detail">
+          <span class="icon-badge"><Icon name="clock" /></span>
+          <span><small>Office hours</small><strong>{site.hours}</strong></span>
+        </div>
+        <div class="what">
+          <h3>What happens next</h3>
+          <ol>
+            <li>We read your enquiry and look at your current listings or plans.</li>
+            <li>We book a free 30-minute call at a time that suits you.</li>
+            <li>You leave with clear, practical next steps, whether or not you work with us.</li>
+          </ol>
+        </div>
+      </aside>
+      <div><ContactForm /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-hero { position: relative; overflow: hidden; padding: clamp(140px, 18vw, 190px) 0 clamp(120px, 14vw, 160px); }
+  .contact-hero h1 { max-width: 16ch; color: #fff; }
+  .glow { position: absolute; width: 900px; height: 900px; right: -300px; top: -420px; border-radius: 50%; background: radial-gradient(circle, rgba(61,220,132,.22), transparent 62%); }
+  .body { padding-top: 0; }
+  .layout { display: grid; gap: 32px; margin-top: clamp(-96px, -9vw, -64px); position: relative; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 360px 1fr; gap: 40px; align-items: start; } .details { position: sticky; top: 110px; } }
+  .details { display: grid; gap: 12px; order: 2; }
+  @media (min-width: 1000px) { .details { order: 0; } }
+  .detail { display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, transform .2s; }
+  a.detail:hover { border-color: #bfe9cf; transform: translateY(-2px); }
+  .detail .icon-badge { margin: 0; flex: none; }
+  .detail small { display: block; font-size: .8rem; color: var(--muted); }
+  .detail strong { font-weight: 600; font-size: .97rem; word-break: break-word; }
+  .what { margin-top: 12px; padding: 24px; border-radius: 16px; background: var(--ink); color: #dfe9e3; }
+  .what h3 { color: #fff; font-size: 1.1rem; }
+  .what ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: .93rem; color: var(--muted-dark); }
+</style>

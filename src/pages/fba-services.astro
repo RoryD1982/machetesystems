@@ -1,0 +1,271 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site, photos, photoUrl } from '../data/site';
+
+const benefits = [
+  {
+    icon: 'truck',
+    title: 'Effortless shipping & logistics',
+    body: 'Send your stock to Amazon and they warehouse it, pick it, pack it and ship it. Your team stops packing boxes and starts growing the brand.',
+  },
+  {
+    icon: 'undo',
+    title: 'Returns handled for you',
+    body: 'Amazon processes returns and refunds on FBA orders, so your staff never have to manage return shipping again.',
+  },
+  {
+    icon: 'headset',
+    title: 'Hassle-free customer service',
+    body: 'Amazon looks after customer service on FBA orders. We monitor the correspondence and step in wherever your brand needs a voice.',
+  },
+  {
+    icon: 'layers',
+    title: 'Omnichannel fulfilment',
+    body: 'Use Amazon Multi-Channel Fulfilment to ship orders from your website and other channels out of the same FBA inventory.',
+  },
+] as const;
+
+const faqs = [
+  {
+    icon: 'barcode',
+    q: 'Amazon barcodes or manufacturer barcodes?',
+    a: [
+      'Every unit you send to FBA needs a barcode Amazon can scan, and you can use either your own manufacturer barcode (GTIN/EAN/UPC) or an Amazon FNSKU label.',
+      'The right choice depends on your brand, your packaging and whether other sellers carry your products. We’ll advise on the option that keeps your inventory clean and your brand protected.',
+    ],
+  },
+  {
+    icon: 'shield',
+    q: 'What is Amazon Transparency?',
+    a: [
+      'Transparency is Amazon’s product serialisation service that helps stop counterfeits reaching customers. Each unit carries a unique code that Amazon checks before it ships.',
+      'It’s a powerful brand-protection tool, and we can show you how to put it to work beyond Amazon too.',
+    ],
+  },
+  {
+    icon: 'layers',
+    q: 'Can FBA fulfil orders from my own website?',
+    a: [
+      'Yes. With Multi-Channel Fulfilment (MCF), Amazon can pick, pack and ship orders that come from your own website or other marketplaces, using the stock you already hold in FBA.',
+      'One pool of inventory, one logistics partner, and fewer warehouses to manage.',
+    ],
+  },
+  {
+    icon: 'coins',
+    q: 'How do I avoid excess storage fees?',
+    a: [
+      'Amazon charges storage fees, and extra fees for inventory that sits too long or exceeds your limits. They add up quickly if stock levels aren’t watched.',
+      'We monitor your inventory, forecast replenishment and flag slow movers early, so you only pay to store what’s selling.',
+    ],
+  },
+] as const;
+---
+
+<Base
+  title="Amazon FBA Services & Consulting, Melbourne"
+  description="Fulfilment by Amazon (FBA) consultants in Melbourne. We set up, manage and optimise FBA so Amazon handles warehousing, shipping, returns and customer service while you grow."
+  image={photoUrl(photos.warehouse.id, 1200, 630)}
+>
+  <Hero photo="warehouse" eyebrow="Fulfilment by Amazon services">
+    <h1>Let Amazon do the heavy lifting. <em>We’ll make it pay.</em></h1>
+    <p class="lead">
+      FBA gives your products access to one of the world’s leading fulfilment networks: storage, picking, packing, shipping, returns and
+      customer service, all handled. Our Melbourne-based consultants make sure it’s the right fit, set it up properly and keep it profitable.
+    </p>
+    <div class="hero-cta">
+      <a class="btn" href="#enquire">Get a free FBA review <Icon name="arrow" /></a>
+      <a class="btn btn-ghost" href="#benefits">Why FBA?</a>
+    </div>
+    <ul class="hero-stats" slot="after">
+      <li><strong>40+</strong><span>years of combined Amazon, marketing &amp; retail experience</span></li>
+      <li><strong>45 days</strong><span>to launch iHealth’s official Amazon store</span></li>
+      <li><strong>SPN</strong><span>Amazon Service Provider Network partner</span></li>
+    </ul>
+  </Hero>
+
+  <!-- Intro -->
+  <section class="section" id="consultant">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Your Amazon FBA consultant</span>
+        <h2>Fulfilment that scales with you, not against you</h2>
+        <p class="lead">
+          With FBA, Amazon takes care of warehousing, order fulfilment, shipping, returns and refunds. That frees your team to focus on
+          product, marketing and growth.
+        </p>
+        <div class="honest">
+          <Icon name="spark" size={22} />
+          <p>
+            <strong>FBA isn’t right for every seller.</strong> We’ll look at your products, margins and channels and tell you straight whether
+            FBA, merchant fulfilment or a mix of both will serve you best.
+          </p>
+        </div>
+        <ul class="check-list">
+          <li>Account and inventory set-up, done right the first time</li>
+          <li>Shipment planning, labelling and prep guidance</li>
+          <li>Ongoing inventory monitoring to keep fees in check</li>
+          <li>Listings, advertising and brand protection under one roof</li>
+        </ul>
+      </div>
+      <div class="photo-stack reveal">
+        <div class="photo main"><Photo name="packing" /></div>
+        <div class="photo inset"><Photo name="racking" sizes="(min-width: 900px) 25vw, 50vw" /></div>
+        <div class="float-card">
+          <span class="icon-badge"><Icon name="box" /></span>
+          <div><strong>Pick, pack &amp; ship</strong><small>Handled by Amazon</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section benefits" id="benefits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Leverage Amazon FBA</span>
+        <h2>Everything after the “Buy Now” button, taken care of</h2>
+        <p class="lead">Four reasons brands move to Fulfilment by Amazon, and how we help you get the most from each.</p>
+      </div>
+      <div class="grid grid-4">
+        {benefits.map((b, i) => (
+          <article class="card benefit reveal" style={`transition-delay:${i * 80}ms`}>
+            <div class="icon-badge"><Icon name={b.icon} /></div>
+            <h3>{b.title}</h3>
+            <p>{b.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- International -->
+  <section class="section dark intl">
+    <div class="wrap split reverse">
+      <div class="reveal">
+        <span class="eyebrow">Go global, carefully</span>
+        <h2>Use FBA to test international expansion</h2>
+        <p class="lead">
+          Want to know if your products will sell overseas? FBA lets you test new markets without a physical presence. Amazon stores your
+          stock and processes orders locally, so you can focus on traffic to your product pages and keeping stock levels right.
+        </p>
+        <div class="mini-grid">
+          <div><Icon name="globe" /><strong>No local entity or warehouse</strong><span>Launch into new marketplaces with Amazon as your logistics partner</span></div>
+          <div><Icon name="chart" /><strong>Data before commitment</strong><span>Prove demand before investing in a bigger rollout</span></div>
+        </div>
+        <a class="btn" href="/contact/?service=international">Talk about expansion <Icon name="arrow" /></a>
+      </div>
+      <div class="photo tall reveal"><Photo name="port" /></div>
+    </div>
+  </section>
+
+  <!-- FAQ / Know before you ship -->
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head reveal sticky">
+        <span class="eyebrow">Know before you ship</span>
+        <h2>The FBA details that trip sellers up</h2>
+        <p class="lead">A few of the questions we help clients answer every week. Not seeing yours? <a href="#enquire">Ask us</a>.</p>
+      </div>
+      <div class="faqs">
+        {faqs.map((f, i) => (
+          <details class="faq reveal" open={i === 0}>
+            <summary>
+              <span class="icon-badge"><Icon name={f.icon} /></span>
+              <span class="q">{f.q}</span>
+              <span class="toggle" aria-hidden="true"><Icon name="plus" size={20} /></span>
+            </summary>
+            <div class="a">{f.a.map((p) => <p>{p}</p>)}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Process />
+  <Testimonials />
+
+  <!-- Enquiry -->
+  <section class="section enquire" id="enquire">
+    <div class="wrap enquire-grid">
+      <div class="reveal">
+        <span class="eyebrow">Free FBA review</span>
+        <h2>Tell us about your products. We’ll map the way through.</h2>
+        <p class="lead">Share a few details and a consultant will come back within one business day with practical next steps, with no obligation and no jargon.</p>
+        <ul class="contact-list">
+          <li><span class="icon-badge"><Icon name="phone" /></span><div><small>Call us</small><a href={site.phone.href}>{site.phone.display}</a></div></li>
+          <li><span class="icon-badge"><Icon name="mail" /></span><div><small>Email</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
+          <li><span class="icon-badge"><Icon name="clock" /></span><div><small>Office hours</small><span>{site.hours}</span></div></li>
+        </ul>
+      </div>
+      <div class="reveal"><ContactForm /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-cta .btn-ghost { color: #fff; }
+  .hero-stats { list-style: none; margin: clamp(56px, 8vw, 88px) auto 0; padding: 0 var(--gutter); width: 100%; max-width: var(--wrap); display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); position: relative; }
+  .hero-stats li { padding: 20px 24px; background: rgba(255,255,255,.05); border: 1px solid var(--line-dark); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 4px; }
+  .hero-stats li:first-child { border-radius: 16px 0 0 16px; }
+  .hero-stats li:last-child { border-radius: 0 16px 16px 0; }
+  @media (max-width: 760px) { .hero-stats li:first-child { border-radius: 16px 16px 0 0; } .hero-stats li:last-child { border-radius: 0 0 16px 16px; } }
+  .hero-stats strong { font: 600 1.9rem/1 var(--font-display); color: var(--green); letter-spacing: -.03em; }
+  .hero-stats span { font-size: .9rem; color: #b9cbc1; }
+
+  .honest { display: flex; gap: 14px; padding: 18px 20px; border-radius: 14px; background: #fff8ea; border: 1px solid #f6dfae; margin: 8px 0 28px; }
+  .honest :global(svg) { flex: none; color: #c27c00; margin-top: 2px; }
+  .honest p { margin: 0; font-size: .98rem; color: #5d4a22; }
+
+  .photo-stack { position: relative; padding: 0 0 56px 0; }
+  .photo-stack .main { aspect-ratio: 4 / 4.2; width: 82%; margin-left: auto; }
+  .photo-stack .inset { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 1; border: 6px solid var(--paper); box-shadow: var(--shadow); }
+  .float-card { position: absolute; right: -8px; bottom: 90px; display: flex; gap: 14px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; box-shadow: 0 20px 40px -16px rgba(7,17,13,.35); animation: bob 5s ease-in-out infinite; }
+  .float-card .icon-badge { margin: 0; }
+  .float-card strong { display: block; font-size: .95rem; }
+  .float-card small { color: var(--muted); }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  .benefits { background: linear-gradient(180deg, var(--paper) 0%, #eef2ea 100%); }
+  .benefit { transition: transform .3s ease, box-shadow .3s ease, opacity .7s ease; }
+  .benefit:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(7,17,13,.04), 0 24px 48px -20px rgba(7,17,13,.28); }
+  .benefit p { color: var(--muted); margin: 0; font-size: .97rem; }
+
+  .intl .photo.tall { aspect-ratio: 4 / 4.6; }
+  .mini-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 8px 0 32px; }
+  .mini-grid div { padding: 20px; border-radius: 14px; border: 1px solid var(--line-dark); background: rgba(255,255,255,.03); }
+  .mini-grid :global(svg) { color: var(--green); margin-bottom: 10px; }
+  .mini-grid strong { display: block; color: #fff; margin-bottom: 4px; }
+  .mini-grid span { font-size: .92rem; color: var(--muted-dark); }
+
+  .faq-wrap { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .faq-wrap { grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: start; } .sticky { position: sticky; top: 120px; } }
+  .faq-wrap .section-head a { color: var(--green-700); }
+  .faqs { display: grid; gap: 12px; }
+  .faq { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); transition: box-shadow .3s, border-color .3s; }
+  .faq[open] { box-shadow: var(--shadow); border-color: #d3dccf; }
+  summary { list-style: none; display: flex; align-items: center; gap: 16px; padding: 20px 22px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary .icon-badge { margin: 0; flex: none; width: 42px; height: 42px; border-radius: 12px; }
+  summary .q { flex: 1; font: 600 1.1rem/1.3 var(--font-display); }
+  .toggle { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #f0f3ee; transition: transform .3s, background .3s; }
+  .faq[open] .toggle { transform: rotate(45deg); background: var(--green); }
+  .a { padding: 0 24px 8px 80px; color: var(--muted); }
+  @media (max-width: 560px) { .a { padding-left: 22px; } }
+
+  .enquire { background: radial-gradient(80% 60% at 100% 0%, #e2f8ea 0%, transparent 60%), var(--paper); }
+  .enquire-grid { display: grid; gap: 48px; }
+  @media (min-width: 1000px) { .enquire-grid { grid-template-columns: 0.8fr 1.2fr; gap: 72px; align-items: start; } .enquire-grid > :first-child { position: sticky; top: 120px; } }
+  .contact-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .contact-list li { display: flex; gap: 14px; align-items: center; }
+  .contact-list .icon-badge { margin: 0; }
+  .contact-list small { display: block; color: var(--muted); font-size: .82rem; }
+  .contact-list a, .contact-list span { font-weight: 600; text-decoration: none; }
+  .contact-list a:hover { color: var(--green-700); }
+</style>

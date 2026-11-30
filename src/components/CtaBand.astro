@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { title?: string; body?: string; href?: string; label?: string }
+const {
+  title = 'Ready to clear a path through the Amazon jungle?',
+  body = 'Book a free, no-obligation review of your Amazon account or FBA plans with a Melbourne-based consultant.',
+  href = '/contact/',
+  label = 'Book a free review',
+} = Astro.props;
+---
+<section class="cta-wrap">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>{title}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href={href}>{label} <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href={site.phone.href}><Icon name="phone" /> {site.phone.display}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-wrap { padding: 0 0 clamp(72px, 10vw, 120px); }
+  .cta { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(36px, 6vw, 64px); background: radial-gradient(120% 140% at 0% 0%, #6ff0a8 0%, var(--green) 40%, #18b863 100%); color: var(--ink); display: grid; gap: 28px; align-items: center; }
+  .cta::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; bottom: -220px; border-radius: 50%; border: 60px solid rgba(255,255,255,.14); }
+  @media (min-width: 900px) { .cta { grid-template-columns: 1.4fr auto; } }
+  .cta h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); max-width: 20ch; }
+  .cta p { margin: 0; max-width: 56ch; color: #0b2a1a; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+</style>
