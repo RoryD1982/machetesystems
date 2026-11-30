@@ -25,6 +25,7 @@ export const nav = [
     ],
   },
   { label: 'How we work', href: '/#process' },
+  { label: 'News', href: '/news/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
@@ -37,6 +38,13 @@ export const photos = {
   port: { id: 'photo-1494412519320-aa613dfb7738', alt: 'Aerial view of a shipping container yard' },
   team: { id: 'photo-1758873271740-f1fd6c6f1524', alt: 'Four people reviewing charts around a meeting table' },
   planning: { id: 'photo-1758873272562-aa5459cbf34b', alt: 'Two people planning with diagrams on a chalkboard' },
+  openBoxes: { id: 'photo-1700165644892-3dd6b67b25bc', alt: 'Rows of open cardboard boxes' },
+  labelledBox: { id: 'photo-1556227996-370b60576b84', alt: 'Labelled cardboard shipping box' },
+  cargoShip: { id: 'photo-1670121180530-cfcba4438038', alt: 'Large cargo ship at a dock' },
+  containers: { id: 'photo-1605732562084-f528a2154616', alt: 'Stacked orange shipping containers against a blue sky' },
+  workshop: { id: 'photo-1758873271321-4d6b3526ef42', alt: 'Four people collaborating around a table with documents' },
+  desks: { id: 'photo-1758691737421-86dd84bd2951', alt: 'Two colleagues discussing work at their desks' },
+  floorBoxes: { id: 'photo-1609143739217-01b60dad1c67', alt: 'Cardboard boxes on a tiled floor' },
 } as const;
 
 export type PhotoKey = keyof typeof photos;

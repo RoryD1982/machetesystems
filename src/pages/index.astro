@@ -6,6 +6,9 @@ import Photo from '../components/Photo.astro';
 import Process from '../components/Process.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticles } from '../data/articles';
+const latest = (await getArticles()).slice(0, 3);
 
 const pillars = [
   {
@@ -97,6 +100,15 @@ const services = [
 
   <Process />
   <Testimonials />
+  <section class="section latest">
+    <div class="wrap">
+      <div class="latest-head reveal">
+        <div><span class="eyebrow">News &amp; guides</span><h2>Latest from the jungle</h2></div>
+        <a class="btn btn-ghost" href="/news/">All articles</a>
+      </div>
+      <div class="grid grid-3">{latest.map((a) => <div class="reveal"><ArticleCard article={a} /></div>)}</div>
+    </div>
+  </section>
   <CtaBand />
 </Base>
 
@@ -104,13 +116,16 @@ const services = [
   .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .hero-cta .btn-ghost { color: #fff; }
   .pillar { text-decoration: none; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease, opacity .7s ease, border-color .3s; }
-  .pillar:hover { transform: translateY(-4px); border-color: #bfe9cf; box-shadow: 0 2px 4px rgba(7,17,13,.04), 0 24px 48px -20px rgba(7,17,13,.28); }
+  .pillar:hover { transform: translateY(-4px); border-color: #ecd27a; box-shadow: 0 2px 4px rgba(13,13,13,.04), 0 24px 48px -20px rgba(13,13,13,.28); }
   .pillar p { color: var(--muted); flex: 1; }
-  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--green-700); }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand-ink); }
   .pillar:hover .more :global(svg) { transform: translateX(4px); }
   .more :global(svg) { transition: transform .2s; }
   .about { padding-top: 0; }
   .svc { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .svc li { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; font-size: .95rem; line-height: 1.35; }
-  .svc :global(svg) { flex: none; color: var(--green-700); }
+  .svc :global(svg) { flex: none; color: var(--brand-ink); }
+  .latest { padding-top: 0; }
+  .latest-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .latest-head h2 { margin: 0; }
 </style>

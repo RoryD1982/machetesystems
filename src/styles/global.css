@@ -2,24 +2,24 @@
 @import '@fontsource-variable/space-grotesk';
 
 :root {
-  --ink: #07110d;
-  --ink-2: #0c1a14;
-  --ink-3: #12251c;
+  --ink: #0d0d0d;
+  --ink-2: #151515;
+  --ink-3: #1e1e1e;
   --line-dark: rgba(255, 255, 255, 0.09);
-  --paper: #f6f7f3;
+  --paper: #f7f7f5;
   --paper-2: #ffffff;
-  --line: #e2e6de;
-  --text: #0f1a15;
-  --muted: #56645c;
-  --muted-dark: #9fb1a7;
-  --green: #3ddc84;
-  --green-600: #1fb866;
-  --green-700: #138a4b;
+  --line: #e6e6e3;
+  --text: #111111;
+  --muted: #6b6766;
+  --muted-dark: #a8a8a8;
+  --brand: #f8c91c;
+  --brand-600: #e0b30f;
+  --brand-ink: #7a5d00;
   --amber: #f5a524;
   --danger: #d93a3a;
   --radius: 18px;
   --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(7, 17, 13, 0.05), 0 12px 32px -12px rgba(7, 17, 13, 0.18);
+  --shadow: 0 1px 2px rgba(13, 13, 13, 0.05), 0 12px 32px -12px rgba(13, 13, 13, 0.18);
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   --wrap: 1200px;
@@ -105,7 +105,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -123,7 +123,7 @@ p {
 
 .dark {
   background: var(--ink);
-  color: #e9f1ec;
+  color: #ededed;
 }
 .dark p {
   color: var(--muted-dark);
@@ -137,7 +137,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--green-700);
+  color: var(--brand-ink);
   margin-bottom: 18px;
 }
 .eyebrow::before {
@@ -148,7 +148,7 @@ p {
   border-radius: 2px;
 }
 .dark .eyebrow {
-  color: var(--green);
+  color: var(--brand);
 }
 
 .lead {
@@ -174,7 +174,7 @@ p {
 
 /* Buttons */
 .btn {
-  --bg: var(--green);
+  --bg: var(--brand);
   --fg: var(--ink);
   display: inline-flex;
   align-items: center;
@@ -198,7 +198,7 @@ p {
 }
 .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px -10px rgba(61, 220, 132, 0.7);
+  box-shadow: 0 10px 24px -10px rgba(248, 201, 28, 0.7);
 }
 .btn svg {
   width: 18px;
@@ -223,7 +223,7 @@ p {
   --fg: #fff;
 }
 .btn-dark:hover {
-  box-shadow: 0 10px 24px -10px rgba(7, 17, 13, 0.6);
+  box-shadow: 0 10px 24px -10px rgba(13, 13, 13, 0.6);
 }
 .btn[disabled] {
   opacity: 0.6;
@@ -246,8 +246,8 @@ p {
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: #e5f9ee;
-  color: var(--green-700);
+  background: #fdf5d6;
+  color: var(--brand-ink);
   margin-bottom: 20px;
 }
 .icon-badge svg {
@@ -255,8 +255,8 @@ p {
   height: 24px;
 }
 .dark .icon-badge {
-  background: rgba(61, 220, 132, 0.12);
-  color: var(--green);
+  background: rgba(248, 201, 28, 0.12);
+  color: var(--brand);
 }
 
 .grid {
@@ -292,7 +292,7 @@ p {
   border-radius: calc(var(--radius) + 6px);
   overflow: hidden;
   position: relative;
-  background: linear-gradient(135deg, var(--ink-3), #1d3a2b);
+  background: linear-gradient(135deg, var(--ink-3), #2e2e2e);
   aspect-ratio: 4 / 3.4;
 }
 .photo img {
@@ -319,8 +319,8 @@ p {
   height: 22px;
   margin-top: 2px;
   border-radius: 50%;
-  background: var(--green)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2307110d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")
+  background: var(--brand)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")
     center / 13px no-repeat;
 }
 
@@ -358,7 +358,7 @@ p {
   left: 12px;
   top: -60px;
   z-index: 100;
-  background: var(--green);
+  background: var(--brand);
   color: var(--ink);
   padding: 10px 16px;
   border-radius: 8px;

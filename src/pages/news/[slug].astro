@@ -1,0 +1,100 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Icon from '../../components/Icon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getArticles, formatDate, readingTime, type Article } from '../../data/articles';
+import { photos, photoUrl } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article, all: articles } }));
+}
+interface Props { article: Article; all: Article[] }
+const { article, all } = Astro.props;
+const { Content, headings } = await render(article);
+const { title, description, date, category, photo } = article.data;
+const related = [...all.filter((a) => a.id !== article.id && a.data.category === category), ...all.filter((a) => a.id !== article.id && a.data.category !== category)].slice(0, 3);
+const toc = headings.filter((h) => h.depth === 2);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, datePublished: date.toISOString(), author: { '@type': 'Organization', name: 'machete.systems' }, image: photoUrl(photos[photo].id, 1200, 630) };
+---
+<Base title={title} description={description} image={photoUrl(photos[photo].id, 1200, 630)}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article>
+    <header class="a-hero dark">
+      <div class="wrap narrow">
+        <a class="back" href="/news/"><Icon name="arrow" size={16} /> All articles</a>
+        <div class="meta"><span class="cat">{category}</span><span>{formatDate(date)}</span><span>{readingTime(article.body)} min read</span></div>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+      </div>
+    </header>
+    <div class="wrap cover-wrap">
+      <div class="cover"><Photo name={photo} sizes="(min-width: 1200px) 1100px, 100vw" ratio={21 / 9} eager /></div>
+    </div>
+    <div class="wrap layout">
+      <aside class="toc">
+        {toc.length > 1 && (
+          <nav aria-label="In this article">
+            <p class="toc-title">In this article</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="toc-cta">
+          <strong>Need a hand with this?</strong>
+          <p>Get a free review from a Melbourne-based Amazon consultant.</p>
+          <a class="btn" href="/contact/">Talk to us</a>
+        </div>
+      </aside>
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+  <section class="section related">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Keep reading</span><h2>Related guides</h2></div>
+      <div class="grid grid-3">{related.map((a) => <ArticleCard article={a} />)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .a-hero { padding: clamp(130px, 16vw, 170px) 0 clamp(120px, 14vw, 170px); }
+  .narrow { max-width: 860px; }
+  .back { display: inline-flex; gap: 8px; align-items: center; text-decoration: none; color: var(--muted-dark); font-size: .9rem; margin-bottom: 28px; }
+  .back :global(svg) { transform: rotate(180deg); }
+  .back:hover { color: var(--brand); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: .85rem; color: var(--muted-dark); margin-bottom: 18px; }
+  .cat { font-weight: 600; color: var(--ink); background: var(--brand); padding: 3px 10px; border-radius: 999px; }
+  h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.6rem); }
+  .cover-wrap { margin-top: clamp(-130px, -11vw, -90px); }
+  .cover { border-radius: 24px; overflow: hidden; aspect-ratio: 21 / 9; background: linear-gradient(135deg, var(--ink-3), #2e2e2e); box-shadow: var(--shadow); }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .layout { display: grid; gap: 40px; padding-block: clamp(48px, 6vw, 80px); }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 260px minmax(0, 720px); gap: 72px; justify-content: center; } .toc { position: sticky; top: 110px; align-self: start; } }
+  @media (max-width: 999px) { .toc { order: 2; } }
+  .toc-title { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0 0 28px; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 10px; font-size: .92rem; }
+  .toc ol a { text-decoration: none; color: var(--muted); }
+  .toc ol a:hover { color: var(--brand-ink); }
+  .toc-cta { padding: 22px; border-radius: 16px; background: var(--ink); color: #e6e6e6; }
+  .toc-cta p { color: var(--muted-dark); font-size: .9rem; }
+  .toc-cta .btn { min-height: 42px; width: 100%; }
+  .prose { min-width: 0; font-size: 1.07rem; line-height: 1.75; }
+  .prose :global(h2) { font-size: 1.75rem; margin: 2em 0 .6em; scroll-margin-top: 100px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { font-size: 1.25rem; margin: 1.6em 0 .5em; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.2em; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; }
+  .prose :global(li) { margin-bottom: .45em; }
+  .prose :global(li::marker) { color: var(--brand-ink); }
+  .prose :global(a) { color: var(--brand-ink); }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(blockquote) { margin: 1.6em 0; padding: 20px 24px; border-radius: 14px; background: #fef8e1; border: 1px solid #f4dd8a; color: #5c4500; }
+  .prose :global(blockquote p:last-child) { margin: 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: .95rem; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose :global(th) { background: #f0f0ed; font-weight: 600; }
+  .related { background: linear-gradient(180deg, var(--paper), #f0f0ed); }
+</style>

@@ -1,0 +1,37 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { formatDate, readingTime, type Article } from '../data/articles';
+interface Props { article: Article; large?: boolean }
+const { article, large = false } = Astro.props;
+const { title, description, date, category, photo } = article.data;
+---
+<a class:list={['acard', { large }]} href={`/news/${article.id}/`}>
+  <div class="thumb"><Photo name={photo} sizes={large ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} ratio={large ? 16 / 10 : 3 / 2} /></div>
+  <div class="body">
+    <div class="meta"><span class="cat">{category}</span><span>{formatDate(date)}</span><span>{readingTime(article.body)} min read</span></div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <span class="more">Read article <Icon name="arrow" size={18} /></span>
+  </div>
+</a>
+<style>
+  .acard { display: flex; flex-direction: column; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, border-color .3s; height: 100%; }
+  .acard:hover { transform: translateY(-4px); border-color: #e6dcb8; box-shadow: 0 2px 4px rgba(13,13,13,.04), 0 24px 48px -20px rgba(13,13,13,.28); }
+  .thumb { aspect-ratio: 3 / 2; overflow: hidden; background: linear-gradient(135deg, var(--ink-3), #2e2e2e); }
+  .thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .acard:hover .thumb :global(img) { transform: scale(1.04); }
+  .body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); margin-bottom: 12px; align-items: center; }
+  .cat { font-weight: 600; color: var(--brand-ink); background: #fdf5d6; padding: 3px 10px; border-radius: 999px; }
+  h3 { font-size: 1.2rem; line-height: 1.25; margin-bottom: 10px; }
+  p { color: var(--muted); font-size: .95rem; flex: 1; }
+  .more { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: .92rem; color: var(--brand-ink); }
+  @media (min-width: 900px) {
+    .large { flex-direction: row; }
+    .large .thumb { flex: 1.3; aspect-ratio: auto; min-height: 380px; }
+    .large .body { flex: 1; padding: 40px; justify-content: center; }
+    .large h3 { font-size: 1.9rem; }
+    .large p { flex: 0; font-size: 1.05rem; margin-bottom: 24px; }
+  }
+</style>
