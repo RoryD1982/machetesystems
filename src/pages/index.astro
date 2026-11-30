@@ -6,6 +6,7 @@ import Photo from '../components/Photo.astro';
 import Process from '../components/Process.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CtaBand from '../components/CtaBand.astro';
+import StatsBand from '../components/StatsBand.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { getArticles } from '../data/articles';
 const latest = (await getArticles()).slice(0, 3);
@@ -59,6 +60,7 @@ const services = [
       <a class="btn btn-ghost" href="#process">How we work</a>
     </div>
   </Hero>
+  <StatsBand />
 
   <section class="section pillars" id="services">
     <div class="wrap">
