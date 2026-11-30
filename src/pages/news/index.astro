@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getArticles } from '../../data/articles';
+const articles = await getArticles();
+const [first, ...rest] = articles;
+const categories = [...new Set(articles.map((a) => a.data.category))];
+---
+<Base title="News & guides" description="Practical guides on Amazon FBA, listings, advertising, brand protection and expansion from Melbourne-based Amazon consultants.">
+  <section class="news-hero dark">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">News &amp; guides</span>
+      <h1>Field notes from the Amazon jungle</h1>
+      <p class="lead">Practical, no-fluff guides for Australian brands selling on Amazon, from fulfilment and fees to listings, ads and brand protection.</p>
+      <div class="filters" role="group" aria-label="Filter by topic" data-filters>
+        <button type="button" aria-pressed="true" data-cat="all">All</button>
+        {categories.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+      </div>
+    </div>
+  </section>
+  <section class="section list">
+    <div class="wrap">
+      {first && <div class="featured" data-item data-cat={first.data.category}><ArticleCard article={first} large /></div>}
+      <div class="grid grid-3 cards">
+        {rest.map((a) => <div data-item data-cat={a.data.category}><ArticleCard article={a} /></div>)}
+      </div>
+      <p class="empty" hidden data-empty>No articles in this topic yet.</p>
+    </div>
+  </section>
+  <CtaBand title="Have a question we haven’t covered?" body="Our consultants answer Amazon and FBA questions every day. Ask us and we’ll point you in the right direction." label="Ask a consultant" />
+</Base>
+<style>
+  .news-hero { position: relative; overflow: hidden; padding: clamp(140px, 18vw, 190px) 0 clamp(64px, 8vw, 88px); }
+  .news-hero h1 { color: #fff; max-width: 16ch; }
+  .glow { position: absolute; width: 900px; height: 900px; right: -300px; top: -420px; border-radius: 50%; background: radial-gradient(circle, rgba(248,201,28,.2), transparent 62%); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .filters button { font: 500 .9rem var(--font-body); color: #d6d6d6; background: rgba(255,255,255,.05); border: 1px solid var(--line-dark); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: all .2s; }
+  .filters button:hover { border-color: rgba(255,255,255,.3); color: #fff; }
+  .filters button[aria-pressed='true'] { background: var(--brand); color: var(--ink); border-color: var(--brand); }
+  .list { padding-top: clamp(48px, 6vw, 72px); }
+  .featured { margin-bottom: 24px; }
+  .empty { text-align: center; color: var(--muted); }
+</style>
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-filters]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  wrap.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    if (!btn) return;
+    const cat = btn.dataset.cat!;
+    wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    let shown = 0;
+    items.forEach((it) => { const on = cat === 'all' || it.dataset.cat === cat; it.hidden = !on; if (on) shown++; });
+    empty.hidden = shown > 0;
+  });
+</script>

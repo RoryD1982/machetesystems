@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <Logo full />
+        <p>Australian Amazon marketing consultants, guiding brands through the Amazon jungle.</p>
+        <div class="social">
+          <a href={site.social.linkedin} aria-label="machete.systems on LinkedIn" rel="noopener" target="_blank"><Icon name="linkedin" size={20} /></a>
+          <a href={site.social.facebook} aria-label="machete.systems on Facebook" rel="noopener" target="_blank"><Icon name="facebook" size={20} /></a>
+        </div>
+      </div>
+      <div class="col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/#strategy">Marketing strategy</a></li>
+          <li><a href="/#account">Account management</a></li>
+          <li><a href="/fba-services/">FBA services</a></li>
+          <li><a href="/#services">Brand protection</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/#process">How we work</a></li>
+          <li><a href="/news/">News &amp; guides</a></li>
+          <li><a href="/contact/">Contact us</a></li>
+          <li><a href={site.privacyUrl}>Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Get in touch</h4>
+        <ul class="contact">
+          <li><Icon name="phone" size={18} /><a href={site.phone.href}>{site.phone.display}</a></li>
+          <li><Icon name="mail" size={18} /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="pin" size={18} /><span>{site.address.line1}<br />{site.address.line2}</span></li>
+          <li><Icon name="clock" size={18} /><span>{site.hours}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <p>© {year} {site.legalName}, a <a href={site.parent.url} rel="noopener">{site.parent.name}</a> company.</p>
+      <p class="tm">Amazon, Amazon Service Provider Network and Amazon SPN are trademarks of Amazon.com, Inc. or its affiliates. Photography from <a href="https://unsplash.com" rel="noopener">Unsplash</a>.</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { padding: 80px 0 32px; border-top: 1px solid var(--line-dark); }
+  .top { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .top { grid-template-columns: 1.6fr 1fr 1fr 1.4fr; } }
+  .brand p { margin: 18px 0 22px; max-width: 34ch; font-size: .95rem; }
+  .social { display: flex; gap: 10px; }
+  .social a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-dark); color: #e6e6e6; transition: background .2s, color .2s; }
+  .social a:hover { background: var(--brand); color: var(--ink); }
+  h4 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: .95rem; }
+  ul a { text-decoration: none; color: var(--muted-dark); transition: color .2s; }
+  ul a:hover { color: var(--brand); }
+  .contact li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted-dark); }
+  .contact :global(svg) { flex: none; margin-top: 3px; color: var(--brand); }
+  .bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-dark); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: .83rem; }
+  .bottom p { margin: 0; }
+  .bottom a { color: #d6d6d6; }
+  .tm { max-width: 60ch; }
+</style>

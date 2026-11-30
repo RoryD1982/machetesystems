@@ -1,0 +1,72 @@
+---
+/** Animated counters. Only figures stated on the current machete.systems site. */
+const stats = [
+  { value: 40, suffix: '+', label: 'Years of combined Amazon, marketing & retail experience' },
+  { value: 45, suffix: '', unit: 'days', label: 'From first call to iHealth’s official Amazon store' },
+  { value: 9, suffix: '', label: 'Specialist Amazon services under one roof' },
+  { value: 3, suffix: '', unit: 'steps', label: 'In our cycle of continuous improvement' },
+];
+---
+<section class="stats dark" data-stats aria-label="machete.systems in numbers">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <ul>
+      {stats.map((s, i) => (
+        <li style={`--i:${i}`}>
+          <p class="num">
+            <span class="count" data-count={s.value}>{s.value}</span><span class="suffix">{s.suffix}</span>
+            {s.unit && <span class="unit">{s.unit}</span>}
+          </p>
+          <span class="bar" aria-hidden="true"><span></span></span>
+          <p class="label">{s.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stats { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 88px) 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+  .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); animation: pan 30s linear infinite; }
+  @keyframes pan { to { background-position: 48px 48px; } }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); position: relative; }
+  li { opacity: 0; transform: translateY(20px); transition: opacity .7s ease calc(var(--i) * 120ms), transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 120ms); }
+  .in li, :global(.no-js) li { opacity: 1; transform: none; }
+  .num { margin: 0; display: flex; align-items: baseline; gap: 2px; font: 600 clamp(3rem, 6vw, 4.6rem)/1 var(--font-display); letter-spacing: -.04em; color: #fff; font-variant-numeric: tabular-nums; }
+  .suffix { color: var(--brand); }
+  .unit { font-size: .32em; letter-spacing: 0; color: var(--brand); margin-left: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
+  .bar { display: block; height: 3px; margin: 18px 0 14px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--brand), #ffe48a); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 120ms + 200ms); }
+  .in .bar span, :global(.no-js) .bar span { transform: scaleX(1); }
+  @media (max-width: 560px) { ul { grid-template-columns: 1fr 1fr; gap: 32px 20px; } .num { font-size: 2.6rem; } .unit { margin-left: 6px; } .label { font-size: .85rem; } }
+  .label { margin: 0; font-size: .95rem; max-width: 26ch; color: var(--muted-dark); }
+  @media (prefers-reduced-motion: reduce) { .grid-bg { animation: none; } li { opacity: 1; transform: none; } .bar span { transform: scaleX(1); } }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-stats]').forEach((band) => {
+    const counters = [...band.querySelectorAll<HTMLElement>('[data-count]')];
+    const run = () => {
+      band.classList.add('in');
+      if (reduce) return;
+      counters.forEach((el, i) => {
+        const target = Number(el.dataset.count);
+        const duration = 1400 + i * 150;
+        const start = performance.now() + i * 120;
+        el.textContent = '0';
+        const tick = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / duration));
+          const eased = 1 - Math.pow(1 - t, 4);
+          el.textContent = String(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { run(); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(band);
+  });
+</script>

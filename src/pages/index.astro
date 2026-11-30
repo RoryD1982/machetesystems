@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
+import StatsBand from '../components/StatsBand.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticles } from '../data/articles';
+const latest = (await getArticles()).slice(0, 3);
+
+const pillars = [
+  {
+    id: 'strategy',
+    icon: 'target',
+    title: 'Amazon marketing strategy',
+    body: 'Our consultants work with you to build a plan that showcases your products in an increasingly competitive Amazon environment.',
+    href: '/contact/?service=strategy',
+  },
+  {
+    id: 'account',
+    icon: 'store',
+    title: 'Amazon account management',
+    body: 'We’re Seller Central specialists providing full, turn-key Amazon account management, so your store runs smoothly every day.',
+    href: '/contact/?service=account-management',
+  },
+  {
+    id: 'fba',
+    icon: 'truck',
+    title: 'Fulfilment by Amazon (FBA)',
+    body: 'FBA management that helps you leverage the world’s leading logistics provider to serve your customers better.',
+    href: '/fba-services/',
+  },
+] as const;
+
+const services = [
+  { icon: 'user', label: 'Seller account registration' },
+  { icon: 'shield', label: 'Brand protection & unauthorised seller management' },
+  { icon: 'globe', label: 'Market expansion' },
+  { icon: 'search', label: 'Listing creation & optimisation' },
+  { icon: 'megaphone', label: 'Amazon Advertising optimisation & management' },
+  { icon: 'box', label: 'Inventory management' },
+] as const;
+---
+
+<Base
+  title="machete.systems | Amazon Marketing Consultants, Melbourne"
+  description="Australian Amazon marketing consultants. Amazon marketing strategy, Seller Central account management, FBA consulting, advertising and brand protection for small, medium and large businesses."
+>
+  <Hero photo="team" eyebrow="Full-service Amazon agency">
+    <h1>Guiding you through the <em>Amazon jungle.</em></h1>
+    <p class="lead">
+      Melbourne-based Amazon marketing consultants for small, medium and large businesses. Proven strategies, brand and campaign management
+      that deliver results.
+    </p>
+    <div class="hero-cta">
+      <a class="btn" href="/contact/">Start your Amazon journey <Icon name="arrow" /></a>
+      <a class="btn btn-ghost" href="#process">How we work</a>
+    </div>
+  </Hero>
+  <StatsBand />
+
+  <section class="section pillars" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we do</span>
+        <h2>One partner for strategy, operations and growth on Amazon</h2>
+      </div>
+      <div class="grid grid-3">
+        {pillars.map((p, i) => (
+          <a class="card pillar reveal" id={p.id} href={p.href} style={`transition-delay:${i * 90}ms`}>
+            <div class="icon-badge"><Icon name={p.icon} /></div>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+            <span class="more">Learn more <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section about">
+    <div class="wrap split">
+      <div class="photo reveal"><Photo name="planning" /></div>
+      <div class="reveal">
+        <span class="eyebrow">Leading Australian Amazon consultants</span>
+        <h2>Over four decades of combined Amazon, marketing and retail experience</h2>
+        <p class="lead">
+          We help Australian brands launch, grow and protect themselves on Amazon. Part of the global Smollan group, with the hands-on attention
+          of a local team in South Melbourne.
+        </p>
+        <ul class="svc">
+          {services.map((s) => (
+            <li><Icon name={s.icon} size={20} /><span>{s.label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Process />
+  <Testimonials />
+  <section class="section latest">
+    <div class="wrap">
+      <div class="latest-head reveal">
+        <div><span class="eyebrow">News &amp; guides</span><h2>Latest from the jungle</h2></div>
+        <a class="btn btn-ghost" href="/news/">All articles</a>
+      </div>
+      <div class="grid grid-3">{latest.map((a) => <div class="reveal"><ArticleCard article={a} /></div>)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-cta .btn-ghost { color: #fff; }
+  .pillar { text-decoration: none; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease, opacity .7s ease, border-color .3s; }
+  .pillar:hover { transform: translateY(-4px); border-color: #ecd27a; box-shadow: 0 2px 4px rgba(13,13,13,.04), 0 24px 48px -20px rgba(13,13,13,.28); }
+  .pillar p { color: var(--muted); flex: 1; }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand-ink); }
+  .pillar:hover .more :global(svg) { transform: translateX(4px); }
+  .more :global(svg) { transition: transform .2s; }
+  .about { padding-top: 0; }
+  .svc { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .svc li { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 500; font-size: .95rem; line-height: 1.35; }
+  .svc :global(svg) { flex: none; color: var(--brand-ink); }
+  .latest { padding-top: 0; }
+  .latest-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .latest-head h2 { margin: 0; }
+</style>

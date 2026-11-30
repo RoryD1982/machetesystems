@@ -1,0 +1,20 @@
+---
+interface Props { tone?: 'on-dark' | 'on-light'; full?: boolean }
+const { tone = 'on-dark', full = false } = Astro.props;
+const suffix = tone === 'on-dark' ? '-on-dark' : '';
+---
+<a href="/" class="logo" aria-label="machete.systems, Amazon consultants: home">
+  {full ? (
+    <img src={`/logo${suffix}.png`} width="1249" height="97" alt="machete.systems Amazon Consultants" class="full-only" />
+  ) : (
+    <picture>
+      <source media="(min-width: 1500px)" srcset={`/logo${suffix}.png`} width="1249" height="97" />
+      <img src={`/logo-mark${suffix}.png`} width="788" height="97" alt="machete.systems Amazon Consultants" />
+    </picture>
+  )}
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
+  .logo img { height: 26px; width: auto; }
+  @media (max-width: 420px) { .logo img { height: 22px; } }
+</style>

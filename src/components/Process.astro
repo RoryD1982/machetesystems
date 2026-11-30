@@ -1,0 +1,157 @@
+---
+import Icon from './Icon.astro';
+import { process } from '../data/site';
+const icons = ['search', 'target', 'loop'] as const;
+// Node positions on a 300x300 ring (radius 120), starting at the top, clockwise.
+const nodes = [0, 120, 240].map((deg) => {
+  const r = ((deg - 90) * Math.PI) / 180;
+  return { x: 150 + 120 * Math.cos(r), y: 150 + 120 * Math.sin(r) };
+});
+---
+<section class="section dark process" id="process" data-process>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How we work</span>
+      <h2>Tailored solutions built for your business</h2>
+      <p class="lead">Every account is different, so we start by listening. Then we build, launch and keep tuning in a cycle of continuous improvement.</p>
+    </div>
+
+    <div class="cycle-layout">
+      <div class="cycle" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <defs>
+            <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f8c91c" />
+              <stop offset="1" stop-color="#ffe48a" />
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="150" cy="150" r="120" />
+          <circle class="ring" cx="150" cy="150" r="120" pathLength="100" />
+          <g class="orbit"><circle cx="150" cy="30" r="5" class="comet" /></g>
+          {nodes.map((n, i) => (
+            <g class="node" data-node={i} transform={`translate(${n.x} ${n.y})`}>
+              <circle class="halo" r="30" />
+              <circle class="dot" r="22" />
+              <text y="6" text-anchor="middle">0{i + 1}</text>
+            </g>
+          ))}
+        </svg>
+        <div class="hub">
+          <span class="hub-icon"><Icon name="loop" size={28} /></span>
+          <strong>Measure, learn,<br />repeat</strong>
+        </div>
+      </div>
+
+      <ol class="steps">
+        {process.map((s, i) => (
+          <li class="step" data-step={i}>
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="icon-badge"><Icon name={icons[i]} /></span>
+              <span class="txt">
+                <span class="k">Step {i + 1}</span>
+                <span class="t">{s.title}</span>
+                <span class="b">{s.body}</span>
+              </span>
+              <span class="timer" aria-hidden="true"><span></span></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cycle-layout { display: grid; gap: clamp(40px, 6vw, 80px); align-items: center; }
+  @media (min-width: 960px) { .cycle-layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+
+  .cycle { position: relative; width: min(100%, 440px); margin-inline: auto; aspect-ratio: 1; }
+  svg { width: 100%; height: 100%; overflow: visible; }
+  .track { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 2; stroke-dasharray: 2 6; }
+  .ring { fill: none; stroke: url(#ring-grad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: 150px 150px; transition: stroke-dashoffset 2.2s cubic-bezier(.6,.1,.2,1); }
+  .in .ring { stroke-dashoffset: 0; }
+  .orbit { transform-origin: 150px 150px; animation: spin 9s linear infinite; opacity: 0; transition: opacity .6s ease 2s; }
+  .in .orbit { opacity: 1; }
+  .comet { fill: #ffe48a; filter: drop-shadow(0 0 6px rgba(248,201,28,.9)); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .node .dot { fill: #1e1e1e; stroke: rgba(255,255,255,.18); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+  .node .halo { fill: rgba(248,201,28,.18); transform: scale(.6); opacity: 0; transition: transform .5s, opacity .5s; }
+  .node text { font: 600 14px var(--font-display); fill: #cfcfcf; transition: fill .4s; }
+  .node.active .dot { fill: var(--brand); stroke: var(--brand); }
+  .node.active text { fill: var(--ink); }
+  .node.active .halo { transform: scale(1); opacity: 1; animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+  .hub { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 12px; pointer-events: none; }
+  .hub-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(248,201,28,.1); color: var(--brand); border: 1px solid rgba(248,201,28,.3); animation: spin 14s linear infinite reverse; }
+  .hub strong { font: 600 1.05rem/1.25 var(--font-display); color: #fff; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .step button { all: unset; box-sizing: border-box; position: relative; display: flex; gap: 18px; align-items: flex-start; width: 100%; padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: rgba(255,255,255,.02); cursor: pointer; overflow: hidden; transition: background .35s, border-color .35s, transform .35s; }
+  .step button:hover { border-color: rgba(255,255,255,.2); }
+  .step button:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .step button[aria-pressed='true'] { background: linear-gradient(135deg, #1e1e1e, #151515); border-color: rgba(248,201,28,.45); transform: translateX(6px); }
+  .step .icon-badge { flex: none; margin: 0; transition: background .35s, color .35s; }
+  .step button[aria-pressed='true'] .icon-badge { background: var(--brand); color: var(--ink); }
+  .txt { display: grid; gap: 4px; }
+  .k { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+  .t { font: 600 1.25rem/1.2 var(--font-display); color: #fff; }
+  .b { font-size: .96rem; color: var(--muted-dark); line-height: 1.6; overflow: hidden; transition: max-height .45s ease, opacity .45s; opacity: 0; max-height: 0; }
+  .step button[aria-pressed='true'] .b { opacity: 1; max-height: 12em; }
+  .timer { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: transparent; }
+  .timer span { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+  .step button[aria-pressed='true'] .timer span { animation: fill var(--dur, 5s) linear forwards; }
+  .paused .timer span { animation-play-state: paused !important; }
+  @keyframes fill { to { transform: scaleX(1); } }
+
+  @media (max-width: 959px) { .step button[aria-pressed='true'] { transform: none; } }
+  :global(.no-js) .ring { stroke-dashoffset: 0; }
+  :global(.no-js) .b { opacity: 1; max-height: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .ring { stroke-dashoffset: 0; transition: none; }
+    .orbit, .hub-icon, .node.active .halo { animation: none; }
+    .orbit { opacity: 0; }
+    .timer { display: none; }
+    .step button[aria-pressed='true'] { transform: none; }
+  }
+</style>
+
+<script>
+  const DUR = 5000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-process]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.step button')];
+    const nodes = [...root.querySelectorAll<SVGGElement>('[data-node]')];
+    const list = root.querySelector<HTMLElement>('.steps')!;
+    let active = 0;
+    let timer: number | undefined;
+    let visible = false;
+    let hovering = false;
+
+    const set = (i: number) => {
+      active = i;
+      buttons.forEach((b, n) => b.setAttribute('aria-pressed', 'false'));
+      void buttons[i].offsetWidth; // restart the timer bar animation
+      buttons[i].setAttribute('aria-pressed', 'true');
+      nodes.forEach((g, n) => g.classList.toggle('active', n === i));
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (reduce || !visible || hovering) return;
+      timer = window.setTimeout(() => set((active + 1) % buttons.length), DUR);
+    };
+
+    root.style.setProperty('--dur', `${DUR}ms`);
+    buttons.forEach((b, i) => b.addEventListener('click', () => set(i)));
+    list.addEventListener('mouseenter', () => { hovering = true; list.classList.add('paused'); clearTimeout(timer); });
+    list.addEventListener('mouseleave', () => { hovering = false; list.classList.remove('paused'); set(active); });
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) { root.classList.add('in'); set(active); } else clearTimeout(timer);
+    }, { threshold: 0.3 });
+    io.observe(root);
+    set(0);
+  });
+</script>

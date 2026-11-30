@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page could not be found.">
+  <section class="dark nf">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <h1>Lost in the jungle?</h1>
+      <p class="lead">The page you’re after has moved or no longer exists.</p>
+      <p><a class="btn" href="/">Back to home</a> <a class="btn btn-ghost" href="/contact/" style="color:#fff">Contact us</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80vh; display: flex; align-items: center; padding: 160px 0 100px; }
+  .nf h1 { color: #fff; }
+  .nf p:last-child { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>
